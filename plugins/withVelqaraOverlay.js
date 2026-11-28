@@ -148,11 +148,10 @@ public class VelqaraOverlayService extends Service {
     item.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
     item.setGravity(Gravity.CENTER_VERTICAL);
     item.setPadding(10, 7, 10, 7);
-    item.setSingleLine(false);
-    item.setMaxLines(2);
-    item.setEllipsize(null);
+    item.setSingleLine(true);
+    item.setMaxLines(1);
     item.setBackground(pill(new int[] { Color.rgb(35, 24, 64), Color.rgb(11, 93, 115) }, 36));
-    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, 36);
+    LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, 34);
     lp.setMargins(0, 0, 0, 6);
     item.setLayoutParams(lp);
     item.setOnClickListener(v -> item.setText(item.getText().toString().endsWith("ON") ? text + "  OFF" : text + "  ON"));
@@ -197,20 +196,20 @@ public class VelqaraOverlayService extends Service {
     menu.setPadding(10, 10, 10, 10);
     menu.setVisibility(View.GONE);
     menu.setBackground(pill(new int[] { Color.rgb(10, 8, 29), Color.rgb(8, 36, 54) }, 28));
-    FrameLayout.LayoutParams menuLp = new FrameLayout.LayoutParams(320, 500, Gravity.TOP | Gravity.END);
+    FrameLayout.LayoutParams menuLp = new FrameLayout.LayoutParams(320, 470, Gravity.TOP | Gravity.END);
     menuLp.setMargins(0, 68, 0, 0);
     root.addView(menu, menuLp);
 
-    menu.addView(row("VELQARA CLIENT  •  MENU"));
-    menu.addView(row("VISUALS  •  Fulbright"));
-    menu.addView(row("Swing animation"));
-    menu.addView(row("Custom FOV"));
-    menu.addView(row("Hit particles"));
-    menu.addView(row("WORLD  •  Item ESP"));
-    menu.addView(row("TNT timer"));
-    menu.addView(row("HUD  •  Watermark"));
-    menu.addView(row("Array list"));
-    TextView close = row("Закрыть меню");
+    menu.addView(row("V MENU"));
+    menu.addView(row("VISUALS"));
+    menu.addView(row("SWING"));
+    menu.addView(row("FOV"));
+    menu.addView(row("HIT PARTICLES"));
+    menu.addView(row("ITEM ESP"));
+    menu.addView(row("TNT TIMER"));
+    menu.addView(row("HUD"));
+    menu.addView(row("ARRAY LIST"));
+    TextView close = row("CLOSE MENU");
     close.setOnClickListener(v -> menu.setVisibility(View.GONE));
     menu.addView(close);
 
@@ -243,7 +242,7 @@ public class VelqaraOverlayService extends Service {
     });
 
     int type = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY : WindowManager.LayoutParams.TYPE_PHONE;
-    params = new WindowManager.LayoutParams(350, 570, type, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, PixelFormat.TRANSLUCENT);
+    params = new WindowManager.LayoutParams(360, 570, type, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, PixelFormat.TRANSLUCENT);
     params.gravity = Gravity.TOP | Gravity.END;
     params.x = 16;
     params.y = 90;
