@@ -420,7 +420,7 @@ export default function App() {
       <View style={styles.dashboardTopBar}>
         <View>
           <Text style={[styles.dashboardBrand, { color: accent, textShadowColor: accent, textShadowRadius: 10 }]}>VELQARA CLIENT</Text>
-          <Text style={styles.dashboardPageTitle}>{tr('ЦЕНТР УПРАВЛЕНИЯ', 'CONTROL CENTER')}</Text>
+          <Text style={styles.dashboardPageTitle}>{tr('ЦЕНТР УПРАВЛЕНИЯ', 'CONTROL CENTER')}</Text><Text style={[styles.buildStamp, { color: secondaryAccent }]}>{tr('СБОРКА 0.4.0 · UI READY', 'BUILD 0.4.0 · UI READY')}</Text>
         </View>
         <View style={[styles.headerLive, { borderColor: accent, backgroundColor: accent + '18', shadowColor: accent, shadowOpacity: 0.7, shadowRadius: 12 }]}><View style={[styles.headerLiveDot, { backgroundColor: secondaryAccent, shadowColor: secondaryAccent, shadowOpacity: 0.9, shadowRadius: 7 }]} /><Text style={styles.headerLiveText}>LIVE</Text></View>
       </View>
@@ -457,7 +457,7 @@ export default function App() {
 
       <View style={styles.dashboardActionGrid}>
         {[['modules','✦','Модули'],['hud','◈','HUD'],['profiles','▱','Профили'],['packs','◆','Packs'],['settings','⚙','Настройки'],['overlay','◉','Оверлей']].map(([id, icon, label]) => (
-          <TouchableOpacity key={id} style={styles.dashboardAction} onPress={() => id === 'overlay' ? enableOverlay() : goTo(id)}><Text style={[styles.dashboardActionIcon, { color: accent, textShadowColor: secondaryAccent }]}>{icon}</Text><Text style={styles.dashboardActionText}>{label}</Text></TouchableOpacity>
+          <TouchableOpacity key={id} style={styles.dashboardAction} onPress={() => id === 'overlay' ? enableOverlay() : goTo(id)}><Text style={[styles.dashboardActionIcon, { color: accent, textShadowColor: secondaryAccent }]}>{icon}</Text><Text style={styles.dashboardActionText}>{tr(label, ({'Модули':'Modules','Профили':'Profiles','Настройки':'Settings','Оверлей':'Overlay'})[label] || label)}</Text></TouchableOpacity>
         ))}
       </View>
 
@@ -467,7 +467,7 @@ export default function App() {
         <View style={styles.dashboardButtonRow}><TouchableOpacity style={styles.dashboardSecondaryButton} onPress={exportBedrockPack}><Text style={styles.outlineText}>{tr('Экспорт .mcaddon', 'Export .mcaddon')}</Text></TouchableOpacity><TouchableOpacity style={styles.dashboardSecondaryButton} onPress={detectVersion}><Text style={styles.outlineText}>{tr('Проверить', 'Check')}</Text></TouchableOpacity></View>
       </Card>
 
-      <Card style={styles.warning}><Text style={styles.warningTitle}>BAN RISK</Text><Text style={styles.muted}>ESP, Ore vision и Free camera могут нарушать правила серверов.</Text></Card>
+      <Card style={[styles.warning, { borderColor: accent, shadowColor: accent, shadowOpacity: 0.25, shadowRadius: 14 }]}><Text style={[styles.warningTitle, { color: accent }]}>{tr('BAN RISK', 'BAN RISK')}</Text><Text style={styles.muted}>{tr('ESP, руды и свободная камера могут нарушать правила серверов.', 'ESP, ore vision and free camera may violate server rules.')}</Text></Card>
     </ScrollView>
   );
 
@@ -523,7 +523,7 @@ export default function App() {
       <Card><Text style={styles.cardTitle}>{tr('Акцентный цвет', 'Accent color')}</Text><View style={styles.moduleRow}>{[[PURPLE, 'Фиолетовый', 'Purple'], [CYAN, 'Циан', 'Cyan'], ['#FACC15', 'Жёлтый', 'Yellow'], ['#34D399', 'Зелёный', 'Green']].map(([color, ru, en]) => <TouchableOpacity key={color} onPress={() => setAccent(color)} style={[styles.colorChoice, { backgroundColor: color, borderColor: accent === color ? '#FFFFFF' : 'transparent', shadowColor: color, shadowOpacity: accent === color ? 0.9 : 0, shadowRadius: 12 }]}><Text style={styles.colorLabel}>{tr(ru, en)}</Text></TouchableOpacity>)}</View><Text style={styles.muted}>{tr('Цвет применяется к кругам, кнопкам, навигации, слайдерам и свечению.', 'Applied to rings, buttons, navigation, sliders and glow.')}</Text></Card>
       <Card><View style={styles.rowBetween}><Text style={styles.cardTitle}>{tr('Снег и дождь', 'Snow and rain')}</Text><Switch value={weatherEnabled} onValueChange={setWeatherEnabled} trackColor={{ false: '#2A2D38', true: accent }} thumbColor="#FFFFFF" /></View><View style={styles.moduleRow}><Pill active={weatherType === 'snow'} onPress={() => { setWeatherType('snow'); setWeatherEnabled(true); }} accent={accent}>❄ {tr('Снег', 'Snow')}</Pill><Pill active={weatherType === 'rain'} onPress={() => { setWeatherType('rain'); setWeatherEnabled(true); }} accent={accent}>╱ {tr('Дождь', 'Rain')}</Pill></View><Text style={styles.muted}>{weatherEnabled ? tr('Эффект включён поверх интерфейса.', 'Effect is active over the interface.') : tr('Эффект выключен.', 'Effect is off.')}</Text></Card>
       <Card><View style={styles.rowBetween}><Text style={styles.cardTitle}>{tr('Bedrock-пакет', 'Bedrock pack')}</Text><TouchableOpacity style={[styles.primarySmall, { backgroundColor: accent, borderColor: '#FFFFFF', shadowColor: accent }]} onPress={exportBedrockPack}><Text style={styles.primaryText}>{tr('Экспорт', 'Export')}</Text></TouchableOpacity></View><Text style={styles.muted}>{tr('После экспорта выбери Minecraft в системном меню.', 'Choose Minecraft in the system share menu after export.')}</Text></Card>
-      <Card><Text style={styles.cardTitle}>{tr('Совместимость', 'Compatibility')}</Text><Text style={styles.muted}>Bedrock 1.26.60+</Text></Card>
+      <Card><Text style={styles.cardTitle}>{tr('Совместимость', 'Compatibility')}</Text><Text style={styles.muted}>{tr('Bedrock 1.26.60+ · сборка 0.4.0', 'Bedrock 1.26.60+ · build 0.4.0')}</Text></Card>
     </ScrollView>
   );
 
