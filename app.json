@@ -1,13 +1,13 @@
 {
   "expo": {
-    "name": "Velqara Client",
+    "name": "Velqara Client 0.5.0",
     "slug": "velqara-client",
-    "version": "0.4.0",
+    "version": "0.5.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "android": {
       "package": "com.velqara.client",
-      "versionCode": 8,
+      "versionCode": 9,
       "adaptiveIcon": {
         "foregroundImage": "./assets/velqara_icon.png",
         "backgroundColor": "#08090D"
